@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Secure App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-page">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">
+                            <span class="flash-icon">
+                                {% if category == 'success' %}
+                                    &#10003;
+                                {% else %}
+                                    &#9888;
+                                {% endif %}
+                            </span>
+                            <span class="flash-text">{{ message }}</span>
+                            <button class="flash-close" onclick="this.parentElement.remove()">&times;</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-card">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <div class="logo-placeholder logo-small">
+                    <span class="logo-icon">&#9650;</span>
+                    <span class="logo-text">SecureApp</span>
+                </div>
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <span class="logout-icon">&#10140;</span>
+                    Logout
+                </a>
+            </div>
+
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="avatar-circle">
+                    <span class="avatar-initials">{{ user_name[:1] | upper }}</span>
+                </div>
+                <h1 class="dashboard-title">Welcome, {{ user_name }}!</h1>
+                <p class="dashboard-subtitle">You are successfully logged in to your dashboard.</p>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-blue">&#128196;</div>
+                    <div class="stat-info">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-green">&#128229;</div>
+                    <div class="stat-info">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Messages</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-purple">&#128202;</div>
+                    <div class="stat-info">
+                        <span class="stat-number">89%</span>
+                        <span class="stat-label">Progress</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-orange">&#11088;</div>
+                    <div class="stat-info">
+                        <span class="stat-number">4.8</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Section -->
+            <div class="activity-section">
+                <h2 class="section-title">Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <span class="activity-dot activity-dot-green"></span>
+                        <div class="activity-content">
+                            <span class="activity-title">Login successful</span>
+                            <span class="activity-time">Just now</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <span class="activity-dot activity-dot-blue"></span>
+                        <div class="activity-content">
+                            <span class="activity-title">Dashboard accessed</span>
+                            <span class="activity-time">Just now</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <span class="activity-dot activity-dot-gray"></span>
+                        <div class="activity-content">
+                            <span class="activity-title">Session started</span>
+                            <span class="activity-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="dashboard-footer">
+                <p>&copy; 2026 SecureApp. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for auto-dismiss flash messages -->
+    <script>
+        document.querySelectorAll('.flash-message').forEach(function (msg) {
+            setTimeout(function () {
+                msg.style.animation = 'slideOut 0.4s ease forwards';
+                setTimeout(function () { msg.remove(); }, 400);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
